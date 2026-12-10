@@ -19,4 +19,26 @@
   <li><a href="https://learnxinyminutes.com/c++/">LEARN C++ IN Y MINUTES</a></li>
   <li><a href="https://www.studyplan.dev/cmake/organizing-a-cpp-project"> STUDY PLAN DEV</a></li>
 </ul>
-<p>ΣΥΝΕΧΙΖΩ ΑΥΡΙΟ ΤΟ README...</p>
+<hr>
+<a href="https://www.umletino.com/">UML DESIGNING APP</a>
+<hr>
+<ol>
+  <h4>Οδηγίες Εγκατάστασης & Εκτέλεσης (Windows)</h4>
+  <li>Προαπαιτούμενα:</li>
+  <p>Λειτουργικό Σύστημα:Windows 10 / 11,C++ Compiler (`g++`):Εγκατεστημένο [MinGW-w64](https://www.mingw-w64.org/) ή [MSYS2](https://www.msys2.org/) και δηλωμένο    στο System PATH των Windows.
+  Έλεγχος:Ανοίξτε ένα τερματικό (CMD ή PowerShell) και πληκτρολογήστε `g++ --version`. Αν εμφανιστεί η έκδοση του compiler, είστε έτοιμοι.</p>
+  <li>Λήψη Της Εφαρμογής:</li>
+  <p>Download ZIP
+      Στην κορυφή αυτής της σελίδας, πατήστε το πράσινο κουμπί `<> Code` και επιλέξτε `Download ZIP`.
+      Κάντε αποσυμπίεση (Extract All) του αρχείου στον υπολογιστή σας.
+      Ανοίξτε τον αποσυμπιεσμένο φάκελο `BITECHECK-APP`.</p>
+        <li>Μεταγλώττιση & Εκτέλεση (Compile & Run)</Li>
+        <p>Από Terminal (CMD / PowerShell / VS Code Terminal)
+          Βεβαιωθείτε ότι βρίσκεστε μέσα στον κεντρικό φάκελο `BITECHECK-APP`.
+          Εκτελέστε την παρακάτω εντολή μεταγλώττισης για να συνδεθούν όλα τα `.cpp` και `.h` αρχεία:
+  g++ -Iinclude src/main_app.cpp src/APP.cpp src/DILIS.cpp src/KLYRON.cpp src/sunarthseis.cpp -o app.exe
+  Εκκινήστε την εφαρμογή:
+   .\app.exe
+  </p>
+</ol>
+<p>ΣΥΝΕΧΙΖΩ ΑΥΡΙΟ ΤΟ README...</p
