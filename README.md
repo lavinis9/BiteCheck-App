@@ -14,8 +14,9 @@
 </ul>
 <ul>
   <h4>ΠΗΓΕΣ ΠΟΥ ΜΕ ΒΟΗΘΗΣΑΝ:</h4>
-  <li><a href="https://cplusplus.com/reference/"></a>CPP REF</li>
-  <li><a href="https://learnxinyminutes.com/c++/"></a>LEARN C++ IN Y MINUTES</li>
   
+  <li><a href="https://cplusplus.com/reference/">CPP REF</a></li>
+  <li><a href="https://learnxinyminutes.com/c++/">LEARN C++ IN Y MINUTES</a></li>
+  <li><a href="https://www.studyplan.dev/cmake/organizing-a-cpp-project"> STUDY PLAN DEV</a></li>
 </ul>
 <p>ΣΥΝΕΧΙΖΩ ΑΥΡΙΟ ΤΟ README...</p>
