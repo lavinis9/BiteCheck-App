@@ -12,4 +12,10 @@
 <li>ΔΥΝΑΤΟΤΗΤΑ ΠΡΟΣΘΗΚΗΣ ΑΓΑΠΗΜΕΝΩΝ ΠΡΟΙΝΤΩΝ</li>
 <li>ΤΑΞΙΝΟΜΗΜΕΝΗ ΛΙΣΤΑ ΑΓΑΠΗΜΕΝΩΝ ΠΡΟΙΝΤΩΝ ΣΕ ΑΥΞΟΥΣΑ ΣΕΙΡΑ ΣΕ ΣΧΕΣΗ ΜΕ ΤΟ ΒΑΡΟΣ ΤΩΝ ΠΡΟΙΝΤΩΝ</li>
 </ul>
+<ul>
+  <h4>ΠΗΓΕΣ ΠΟΥ ΜΕ ΒΟΗΘΗΣΑΝ:</h4>
+  <li><a href="https://cplusplus.com/reference/"></a>CPP REF</li>
+  <li><a href="https://learnxinyminutes.com/c++/"></a>LEARN C++ IN Y MINUTES</li>
+  
+</ul>
 <p>ΣΥΝΕΧΙΖΩ ΑΥΡΙΟ ΤΟ README...</p>
