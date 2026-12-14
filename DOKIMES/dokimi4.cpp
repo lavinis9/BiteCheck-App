@@ -133,6 +133,12 @@ public:
     //
     //
     /*GETTERS*/
+    //
+    string get_name1()
+    {
+        return P.get_name();
+    }
+    //
     int get_day1()
     {
         return P.get_day();
@@ -146,6 +152,33 @@ public:
     int get_year1()
     {
         return P.get_year();
+    }
+    //
+    double get_weight1()
+    {
+        return P.get_weight();
+    }
+    //
+    double get_calories1()
+    {
+        return P.get_has_calories();
+    }
+    //
+    double get_proteins1()
+    {
+        return P.get_proteins();
+    }
+    //
+    string get_id1()
+    {
+        return P.get_id();
+    }
+    //
+    // YPERFORTWSH TOU TELESTH <<
+    friend ostream &operator<<(ostream &out, DILIS &divil)
+    {
+        out << "To Onoma Tou Proiontos Einai : " << divil.get_name1() << " To Varos Tou Prointos Einai : " << divil.get_weight1() << " Oi Thermides Tou Prointos Einai : " << divil.get_calories1() << " Oi Proteines Tou Prointos Einai : " << divil.get_proteins1() << " O Kwdikos Tou Proiontos Einai : " << divil.get_id1() << " H Hmera Lhjhs Tou Prointos Einai : " << divil.get_day1() << " O Mhnas Lhjhs Tou Prointos Einai : " << divil.get_month1() << " To Etos Lhjhs Tou Prointos Einai : " << divil.get_year1() << endl;
+        return out;
     }
 };
 //
@@ -1109,6 +1142,8 @@ int main()
                 cout << "----------------------" << endl;
                 prod = welcome_epep();
                 welcome_epilogi = prod;
+                // THELW NA DW THN KATASTASH TOY VECTOR
+                // KAI META THA TO SVISW
             }
             else if (ap1 == "2")
             {
@@ -1120,6 +1155,11 @@ int main()
                 cout << "Fevgw Apo To Programma Sir" << endl;
                 return 0;
             }
+            for (auto x : VECTOROUKOS)
+            {
+                cout << x << endl;
+            } //
+            //
         }
         else if (welcome_epilogi == "2" || prod == "2")
         {
