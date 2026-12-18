@@ -4,6 +4,7 @@
 #include <limits>
 #include <windows.h>
 #include <fstream>
+#include <map>
 //
 //
 using namespace std;
@@ -15,43 +16,20 @@ protected:
     string Product_Name;
     string Product_ID;
     double Weight, Calories, Proteins;
-    bool has_weight, has_calories, has_proteins;
     int day, month, year;
 
 public:
-    APP(string Product_Name, string Product_ID, int day, int month, int year)
+    APP(string Product_Name, string Product_ID, double Weight, double Calories, double Proteins, int day, int month, int year)
     {
         this->Product_Name = Product_Name;
         this->Product_ID = Product_ID;
+        this->Weight = Weight;
+        this->Calories = Calories;
+        this->Proteins = Proteins;
         this->day = day;
         this->month = month;
         this->year = year;
-        this->has_weight = false;
-        this->has_calories = false;
-        this->has_proteins = false;
     }
-
-    /* Setters */
-    void set_weight(double Weight)
-    {
-        this->Weight = Weight;
-        this->has_weight = true;
-    }
-    //
-    //
-    void set_calories(double Calories)
-    {
-        this->Calories = Calories;
-        this->has_calories = true;
-    }
-    //
-    //
-    void set_proteins(double Proteins)
-    {
-        this->Proteins = Proteins;
-        this->has_proteins = true;
-    }
-
     /* Getters */
     string get_name()
     {
@@ -77,24 +55,6 @@ public:
     }
     //
     //
-    bool get_has_weight()
-    {
-        return has_weight;
-    }
-    //
-    //
-    bool get_has_calories()
-    {
-        return has_calories;
-    }
-    //
-    //
-    bool get_has_proteins()
-    {
-        return has_proteins;
-    }
-    //
-    //
     int get_day()
     {
         return day;
@@ -117,6 +77,8 @@ public:
     {
         return Product_ID;
     }
+    //
+    //
 };
 //
 //
@@ -125,11 +87,11 @@ public:
 class DILIS
 {
 private:
-    string areskia; // prosdiorizei thn epilogh tou xrhsth pio sugkekrimena ti thelei na emfanisei apo to menou twn prointwn
-    APP P;          // Sunthesi
+    string favourite; // prosdiorizei thn epilogh tou xrhsth pio sugkekrimena ti thelei na emfanisei apo to menou twn prointwn
+    APP P;            // Sunthesi
 
 public:
-    DILIS(string arr, string P_R, string P_C, int d, int m, int y) : areskia(arr), P(P_R, P_C, d, m, y) {}
+    DILIS(string arr, string P_R, string P_C, double weig, double cal, double prtns, int d, int m, int y) : favourite(arr), P(P_R, P_C, weig, cal, prtns, d, m, y) {}
     //
     //
     /*GETTERS*/
@@ -161,7 +123,7 @@ public:
     //
     double get_calories1()
     {
-        return P.get_has_calories();
+        return P.get_calories();
     }
     //
     double get_proteins1()
@@ -174,10 +136,16 @@ public:
         return P.get_id();
     }
     //
+    //
+    string get_favourite1()
+    {
+        return favourite;
+    }
+    //
     // YPERFORTWSH TOU TELESTH <<
     friend ostream &operator<<(ostream &out, DILIS &divil)
     {
-        out << "To Onoma Tou Proiontos Einai : " << divil.get_name1() << " To Varos Tou Prointos Einai : " << divil.get_weight1() << " Oi Thermides Tou Prointos Einai : " << divil.get_calories1() << " Oi Proteines Tou Prointos Einai : " << divil.get_proteins1() << " O Kwdikos Tou Proiontos Einai : " << divil.get_id1() << " H Hmera Lhjhs Tou Prointos Einai : " << divil.get_day1() << " O Mhnas Lhjhs Tou Prointos Einai : " << divil.get_month1() << " To Etos Lhjhs Tou Prointos Einai : " << divil.get_year1() << endl;
+        out << "To Onoma Tou Proiontos Einai : " << divil.get_name1() << " To Varos Tou Prointos Einai : " << divil.get_weight1() << " Kila " << " Oi Thermides Tou Prointos Einai : " << divil.get_calories1() << " Oi Proteines Tou Prointos Einai : " << divil.get_proteins1() << " O Kwdikos Tou Proiontos Einai : " << divil.get_id1() << " H Hmera Lhjhs Tou Prointos Einai : " << divil.get_day1() << " O Mhnas Lhjhs Tou Prointos Einai : " << divil.get_month1() << " To Etos Lhjhs Tou Prointos Einai : " << divil.get_year1() << " H Agaph Gia To Proin Einai:" << divil.favourite << endl;
         return out;
     }
 };
@@ -207,7 +175,7 @@ T vasikos_elegxos(T vasikos)
 string theleis_mpro()
 {
     string apantisi;
-    cout << "------------------------------" << endl;
+    cout << "----------------------" << endl;
     cout << "An Thes Vale N An Den Thes Vale O" << endl;
     cout << "---MENU---" << endl;
     cout << "N.NAI" << endl;
@@ -372,15 +340,53 @@ string print_add_menu()
     cout << "--ADD--MENU--" << endl;
     cout << "1.VALE SUSTATIKA TOU PROIONTOS" << endl;
     cout << "2.EPISTROFH STO BITECHECK MENU(se periptwsh pou metanioses)" << endl;
-    cout << "3.EXIT" << endl;
     getline(cin, add_m);
-    while (add_m != "1" && add_m != "2" && add_m != "3")
+    while (add_m != "1" && add_m != "2")
     {
         cout << "------------------------------" << endl;
-        cout << "Den ginetai na valeis kati allo pera apo 1 EITE 2 (Opoiadipote allh epilogh prepei na thn ksanadwseis)" << endl;
+        cout << "Den ginetai na valeis kati allo pera apo 1 EITE 2(Opoiadipote allh epilogh prepei na thn ksanadwseis)" << endl;
         getline(cin, add_m);
     }
     return add_m;
+}
+//
+//
+string print_saved_menu()
+{
+    string saved_m;
+    cout << "--SAVE--AND--EDIT--MENU--" << endl;
+    cout << "1.MH AGAPHMENA FAGHTA" << endl;
+    cout << "2.AGAPHMENA FAGHTA" << endl;
+    cout << "3.EPISTROFH STO BITECHEK MENU " << endl;
+    getline(cin, saved_m);
+    while (saved_m != "1" && saved_m != "2" && saved_m != "3")
+    {
+        cout << "------------------------------" << endl;
+        cout << "Den ginetai na valeis kati allo pera apo 1 EITE 2 (Opoiadipote allh epilogh prepei na thn ksanadwseis)" << endl;
+        getline(cin, saved_m);
+    }
+    return saved_m;
+}
+//
+//
+string print_epeksergasias_menu()
+{
+    string epeksergasia;
+    cout << "--MAIN--EDIT--MENU--" << endl;
+    cout << "1.PROEIDOPOIHSH GIA LHJH TOU SYGKEKRIMENOU PROINTOS" << endl;
+    cout << "2.EMFANISE OLA TA PROINTA POU KATAXWRHSES" << endl;
+    cout << "3.EMFANISE LEPTOMERWS SUGKEKRIMENO PROION(EMFANISH ENOS PROIONTOS)" << endl;
+    cout << "4.DIEGRAPSE PROION" << endl;
+    cout << "5.EPEKSERGASOU TO PROION" << endl;
+    cout << "6.BITECHECK MENU" << endl;
+    getline(cin, epeksergasia);
+    while (epeksergasia != "1" && epeksergasia != "2" && epeksergasia != "3" && epeksergasia != "4" && epeksergasia != "5" && epeksergasia != "6")
+    {
+        cout << "------------------------------" << endl;
+        cout << "Den ginetai na valeis kati allo pera apo 1 EITE 2 (Opoiadipote allh epilogh prepei na thn ksanadwseis)" << endl;
+        getline(cin, epeksergasia);
+    }
+    return epeksergasia;
 }
 //
 //
@@ -388,6 +394,7 @@ string welcome_epep()
 {
     string welcome_epilogi1;
     cout << "Kalws Hrthes Sir" << endl;
+    cout << "----------------------" << endl;
     cout << "Ti Thes Na Kaneis Me To BiteCheck?" << endl;
     cout << "---WELCOME---MENU---" << endl;
     cout << "1.ADD FOOD" << endl;
@@ -406,12 +413,18 @@ string welcome_epep()
 //
 int main()
 {
-    string welcome_epilogi, Product_Name, monada_metrhshs_varous, Product_ID, ap_1, prod, areskia;
-    vector<string> v1;         // Dhlwsh Vector Gia Monadikothta Kwdikou
-    vector<DILIS> VECTOROUKOS; // Dhlwsh Vector Gia Apothikeysh Twn Antikeimenwn
+    // WINDOWS API
+    SYSTEMTIME st;
+    GetLocalTime(&st);
+    int diafora;
+    int epomenos = st.wMonth + 1;
+    string d;
+    string welcome_epilogi, Product_Name, monada_metrhshs_varous, Product_ID, ap_1, prod, favourite;
+    vector<string> v1;                      // DHLWNW TO VECTOR GIA MONADIKOTHTA KWDIKOU
+    map<string, DILIS> Pappiros_Aithiopias; // DHLWNW TO MAP
     int month, year, day;
-    bool flag1, flag2, flag3;
     double Weight, Calories, Proteins;
+    string ypoleitourgeia1;
     welcome_epilogi = welcome_epep();
     do
     {
@@ -431,7 +444,6 @@ int main()
                     string ap = theleis_mpro();
                     if (ap == "N")
                     {
-                        flag1 = true;
                         cout << "Dwse Varos Tou Proiontos Ypoxreotika Megalutero Tou 0" << endl;
                         cin >> Weight;
                         if (cin.fail())
@@ -451,14 +463,13 @@ int main()
                     {
                         cout << "Den Thes Na Valeis To Varos Tou Prointos" << endl;
                         cout << "------------------------------" << endl;
-                        flag1 = false;
+                        Weight = 0;
                     }
 
                     cout << "Thes Na Valeis Thermides Gia To Proion ?" << endl;
                     ap = theleis_mpro();
                     if (ap == "N")
                     {
-                        flag2 = true;
                         cout << "Dwse Thermides Gia To Proion Ypoxreotika Megaluteres Tou 0" << endl;
                         cin >> Calories;
                         if (cin.fail())
@@ -473,14 +484,13 @@ int main()
                     {
                         cout << "Den Thes Na Valeis Tis Thermides Tou Prointos" << endl;
                         cout << "------------------------------" << endl;
-                        flag2 = false;
+                        Calories = 0;
                     }
 
                     cout << "Thes Na Valeis Proteines Gia To Proion ?" << endl;
                     ap = theleis_mpro();
                     if (ap == "N")
                     {
-                        flag3 = true;
                         cout << "Dwse Proteines Gia To Proion Ypoxreotika Megaluteres Tou 0" << endl;
                         cin >> Proteins;
                         if (cin.fail())
@@ -495,7 +505,7 @@ int main()
                     {
                         cout << "Den Thes Na Valeis Tis Proteines Tou Prointos" << endl;
                         cout << "------------------------------" << endl;
-                        flag3 = false;
+                        Proteins = 0;
                     }
                     cout << "Vale Kwdiko Arkei To Kathe Proion Na Exei Monadiko Kwdiko Prointos" << endl;
                     cout << "--------------------------------" << endl;
@@ -654,485 +664,45 @@ int main()
                         break;
                     }
                     }
-                    APP BK(Product_Name, Product_ID, day, month, year);
-                    if (flag1 == true)
-                    {
-                        BK.set_weight(Weight);
-                    }
-                    if (flag2 == true)
-                    {
-                        BK.set_calories(Calories);
-                    }
-                    if (flag3 == true)
-                    {
-                        BK.set_proteins(Proteins);
-                    }
-                    SYSTEMTIME st;
-                    GetLocalTime(&st);
+                    //
+                    //
+                    //
+                    //
+                    //
+                    APP BK(Product_Name, Product_ID, Weight, Calories, Proteins, day, month, year);
                     //
                     // TWRA PREPEI NA DW AN TOU ARESEI TOU XRHSTH TO PROION
                     //
                     //
                     //
                     //
-                    cout << "To Proion Pou Kataxwrhses Sou Aresei???" << endl;
+                    cout << "To Proion Pou Kataxwrhses To Thewreis Agaphmeno???" << endl;
                     cout << "------------------------------" << endl;
-                    cout << "An Sou Aresei Vale N An Oxi Vale O" << endl;
-                    cin >> areskia;
-                    while (areskia != "N" && areskia != "O")
+                    cout << "An Nai Vale N An Oxi Vale O" << endl;
+                    cin >> favourite;
+                    while (favourite != "N" && favourite != "O")
                     {
-                        cout << "Den Ginetai Na Valeis Kati Diaforetiko Apo To N EITE TO O " << endl;
-                        cout << "--------------------------------" << endl;
-                        cout << "Eite Sou Aresei Eite Den Sou Aresei(ME LIGA LOGIA KSANAVALE)" << endl;
-                        cin >> areskia;
+                        cout << "Den Ginetai Na Valeis Kati Diaforetiko Apo To N EITE TO O KSANAVALE" << endl;
+                        cout << "-------------------------" << endl;
+                        cin >> favourite;
                     }
-                    DILIS D(areskia, Product_Name, Product_ID, day, month, year); // SYNTHESH
-                    //
-                    VECTOROUKOS.push_back(D);
-                    // APOTHIKEVW TO ANTIKEIMENO D STON VECTOROUKOS
+                    DILIS D(favourite, Product_Name, Product_ID, Weight, Calories, Proteins, day, month, year); // SYNTHESH
                     //
                     //
-                    //
-                    //
-                    //
-                    //
-                    cout << "--------------------------------" << endl;
-                    int diafora;
-                    int epomenos = st.wMonth + 1;
-                    string d;
-                    for (int x = VECTOROUKOS.size() - 1; x < VECTOROUKOS.size(); x++)
+                    cout << "-------------------------" << endl;
+                    cout << "Thes Na Apothikefseis Afto To Proion?" << endl;
+                    cout << "-------------------------" << endl;
+                    cout << "Kai Na Mporeis Na To Deis 'H Na To Epeksergasteis?" << endl;
+                    ap = theleis_mpro();
+                    if (ap == "N")
                     {
-                        if (VECTOROUKOS[x].get_year1() != 2028 && VECTOROUKOS[x].get_year1() != 2032 && VECTOROUKOS[x].get_year1() != 2036) // PREPEI NA TO TSEKARW META
-                        {
-                            // To Etos Tou Proiontos Den Einai Dysekto
-                            cout << "----------------------" << endl;
-                            if (st.wYear == VECTOROUKOS[x].get_year1())
-                            {
-                                diafora = VECTOROUKOS[x].get_day1() - st.wDay;
-                                if (st.wMonth == VECTOROUKOS[x].get_month1())
-                                {
-                                    if (diafora == 2)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (diafora > 2)
-                                    {
-                                        cout << "Ayto To Proion Einai Komple Exeis Xrono Akomh Na To Katanwlwseis " << endl;
-                                    }
-                                    else
-                                    {
-                                        // Praktika Lew Ston Xrhsth Oti Exei Lhksei To Proion
-                                        cout << "Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                }
-                                else if ((st.wMonth == 1 || st.wMonth == 3 || st.wMonth == 5 || st.wMonth == 7 || st.wMonth == 8 || st.wMonth == 10) && VECTOROUKOS[x].get_month1() == epomenos)
-                                {
-                                    // Anaferomai Stous Mhnes Me 31 Meres
-                                    if (st.wDay == 30 && VECTOROUKOS[x].get_day1() == 1)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (st.wDay == 31 && VECTOROUKOS[x].get_day1() == 1)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (st.wDay == 31 && VECTOROUKOS[x].get_day1() == 2)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        cout << "Eisai Kala Broski" << endl;
-                                    }
-                                }
-                                else if ((st.wMonth == 4 || st.wMonth == 6 || st.wMonth == 9 || st.wMonth == 11) && VECTOROUKOS[x].get_month1() == epomenos)
-                                {
-                                    // Anaferomai Stous Mhnes Me 30 Meres
-                                    if (st.wDay == 29 && VECTOROUKOS[x].get_day1() == 1)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (st.wDay == 30 && VECTOROUKOS[x].get_day1() == 1)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (st.wDay == 30 && VECTOROUKOS[x].get_day1() == 2)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        cout << "Eisai Kala Brrrr" << endl;
-                                    }
-                                }
-                                else if ((st.wMonth == 2) && VECTOROUKOS[x].get_month1() == epomenos)
-                                {
-                                    // ARA TO ETOS DEN EINAI DISEKTO
-                                    if (st.wDay == 27 && VECTOROUKOS[x].get_day1() == 1)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (st.wDay == 28 && VECTOROUKOS[x].get_day1() == 1)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (st.wDay == 28 && VECTOROUKOS[x].get_day1() == 2)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        cout << "Eisai Kala Loski" << endl;
-                                    }
-                                }
-                                else
-                                {
-                                    cout << "Den Eisai Kample Mprokoloko" << endl;
-                                }
-                            }
-                            else if (st.wYear > VECTOROUKOS[x].get_year1())
-                            {
-                                cout << "Mpro Exei Lhksei Thes Na To Krathseis?" << endl;
-                                string ch = theleis_mpro();
-                                if (ch == "O")
-                                {
-                                    VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                    x--;
-                                }
-                            }
-                            else if (VECTOROUKOS[x].get_year1() == st.wYear + 1)
-                            {
-                                if ((st.wMonth == 12) && VECTOROUKOS[x].get_month1() == 1)
-                                {
-                                    if (st.wDay == 30 && VECTOROUKOS[x].get_day1() == 1)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (st.wDay == 31 && VECTOROUKOS[x].get_day1() == 1)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (st.wDay == 31 && VECTOROUKOS[x].get_day1() == 2)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        cout << "Eisai Kala Loco" << endl;
-                                    }
-                                }
-                                else
-                                {
-                                    cout << "Eisai Kala" << endl;
-                                }
-                            }
-                            else if (VECTOROUKOS[x].get_year1() > st.wYear + 1)
-                            {
-                                cout << "Mplant Eisai Polu Komple" << endl;
-                            }
-                        }
-                        else
-                        {
-                            cout << "Den Exei Erthei Akomh To Etos Lhjhs Tou Proiontos Eisai Kala Alani" << endl;
-                            cout << "-------------------------" << endl;
-                            if (st.wYear == VECTOROUKOS[x].get_year1())
-                            {
-                                diafora = VECTOROUKOS[x].get_day1() - st.wDay;
-                                if (st.wMonth == VECTOROUKOS[x].get_month1())
-                                {
-                                    if (diafora == 2)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (diafora > 2)
-                                    {
-                                        cout << "Ayto To Proion Einai Komple Exeis Xrono Akomh Na To Katanwlwseis " << endl;
-                                    }
-                                    else
-                                    {
-                                        // Praktika Lew Ston Xrhsth Oti Exei Lhksei To Proion
-                                        cout << "Exei Lhksei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                }
-                                else
-                                {
-                                    if ((st.wMonth == 1 || st.wMonth == 3 || st.wMonth == 5 || st.wMonth == 7 || st.wMonth == 8 || st.wMonth == 10) && VECTOROUKOS[x].get_month1() == epomenos)
-                                    {
-                                        // Anaferomai Stous Mhnes Me 31 Meres
-                                        if (st.wDay == 30 && VECTOROUKOS[x].get_day1() == 1)
-                                        {
-                                            cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                            string ch = theleis_mpro();
-                                            if (ch == "O")
-                                            {
-                                                VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                                x--;
-                                            }
-                                        }
-                                        else if (st.wDay == 31 && VECTOROUKOS[x].get_day1() == 1)
-                                        {
-                                            cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                            string ch = theleis_mpro();
-                                            if (ch == "O")
-                                            {
-                                                VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                                x--;
-                                            }
-                                        }
-                                        else if (st.wDay == 31 && VECTOROUKOS[x].get_day1() == 2)
-                                        {
-                                            cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                            string ch = theleis_mpro();
-                                            if (ch == "O")
-                                            {
-                                                VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                                x--;
-                                            }
-                                        }
-                                        else
-                                        {
-                                            cout << "Eisai Kala" << endl;
-                                        }
-                                    }
-                                    else if ((st.wMonth == 4 || st.wMonth == 6 || st.wMonth == 9 || st.wMonth == 11) && VECTOROUKOS[x].get_month1() == epomenos)
-                                    {
-                                        // Anaferomai Stous Mhnes Me 30 Meres
-                                        if (st.wDay == 29 && VECTOROUKOS[x].get_day1() == 1)
-                                        {
-                                            cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                            string ch = theleis_mpro();
-                                            if (ch == "O")
-                                            {
-                                                VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                                x--;
-                                            }
-                                        }
-                                        else if (st.wDay == 30 && VECTOROUKOS[x].get_day1() == 1)
-                                        {
-                                            cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                            string ch = theleis_mpro();
-                                            if (ch == "O")
-                                            {
-                                                VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                                x--;
-                                            }
-                                        }
-                                        else if (st.wDay == 30 && VECTOROUKOS[x].get_day1() == 2)
-                                        {
-                                            cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                            string ch = theleis_mpro();
-                                            if (ch == "O")
-                                            {
-                                                VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                                x--;
-                                            }
-                                        }
-                                        else
-                                        {
-                                            cout << "Eisai Kala" << endl;
-                                        }
-                                    }
-                                    else if ((st.wMonth == 2) && VECTOROUKOS[x].get_month1() == epomenos)
-                                    {
-                                        if (st.wDay == 28 && VECTOROUKOS[x].get_day1() == 1)
-                                        {
-                                            cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                            string ch = theleis_mpro();
-                                            if (ch == "O")
-                                            {
-                                                VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                                x--;
-                                            }
-                                        }
-                                        else if (st.wDay == 29 && VECTOROUKOS[x].get_day1() == 1)
-                                        {
-                                            cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                            string ch = theleis_mpro();
-                                            if (ch == "O")
-                                            {
-                                                VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                                x--;
-                                            }
-                                        }
-                                        else if (st.wDay == 29 && VECTOROUKOS[x].get_day1() == 2)
-                                        {
-                                            cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                            string ch = theleis_mpro();
-                                            if (ch == "O")
-                                            {
-                                                VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                                x--;
-                                            }
-                                        }
-                                        else
-                                        {
-                                            cout << "Eisai Kala" << endl;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        cout << "Eisai Kample Mprokoloko" << endl;
-                                    }
-                                }
-                            }
-                            else if (st.wYear > VECTOROUKOS[x].get_year1())
-                            {
-                                cout << "Mpro Exei Lhksei Thes Na To Krathseis?" << endl;
-                                string ch = theleis_mpro();
-                                if (ch == "O")
-                                {
-                                    VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                    x--;
-                                }
-                            }
-                            else if (VECTOROUKOS[x].get_year1() == st.wYear + 1)
-                            {
-                                if ((st.wMonth == 12) && VECTOROUKOS[x].get_month1() == 1)
-                                {
-                                    if (st.wDay == 30 && VECTOROUKOS[x].get_day1() == 1)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (st.wDay == 31 && VECTOROUKOS[x].get_day1() == 1)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else if (st.wDay == 31 && VECTOROUKOS[x].get_day1() == 2)
-                                    {
-                                        cout << "Mpratani Mou Lhgei Thes Na To Krathseis?" << endl;
-                                        string ch = theleis_mpro();
-                                        if (ch == "O")
-                                        {
-                                            VECTOROUKOS.erase(VECTOROUKOS.begin() + x);
-                                            x--;
-                                        }
-                                    }
-                                    else
-                                    {
-                                        cout << "Eisai Kala Loco" << endl;
-                                    }
-                                }
-                                else
-                                {
-                                    cout << "Eisai Kala" << endl;
-                                }
-                            }
-                            else if (VECTOROUKOS[x].get_year1() > st.wYear + 1)
-                            {
-                                cout << "Mplant Eisai Polu Komple" << endl;
-                            }
-                        }
+                        Pappiros_Aithiopias.insert({D.get_id1(), D}); // SYMFWNA ME TON KWDIKO TOU PROINTOS POY TSEKARW APO PRIN OTI EINAI MONADIKOS ARA SYMFWNA ME TO ID TOU KATHE ANTIKEIMENOU PAW KAI APOTHIKEVW TO ANTIKEIMENO
                     }
-                    //
-                    //
+                    else
+                    {
+                        cout << "-------------------------" << endl;
+                        cout << "Ntaxei Sir Afou Den Thes Na To Apothikefseis" << endl;
+                    }
                     //
                     //
                     cout << "-------------------------" << endl;
@@ -1145,27 +715,61 @@ int main()
                 // THELW NA DW THN KATASTASH TOY VECTOR
                 // KAI META THA TO SVISW
             }
-            else if (ap1 == "2")
+            else
             {
                 prod = welcome_epep();
                 welcome_epilogi = prod;
             }
-            else
-            {
-                cout << "Fevgw Apo To Programma Sir" << endl;
-                return 0;
-            }
-            for (auto x : VECTOROUKOS)
-            {
-                cout << x << endl;
-            } //
-            //
         }
+        //
+        // AFHNW LIGO THN DEFTERH LEITOURGIA MEXRI NA DIORTHOSW THN 1H KAI THN 3H
         else if (welcome_epilogi == "2" || prod == "2")
         {
-            cout << "Wste Thes Na Deis Ti Exeis Apothikefsei San Faghto ?" << endl;
-            break; // PROSORINA
+            string ap2 = print_saved_menu();
+            if (ap2 == "1")
+            {
+                cout << "----------------------" << endl;
+                cout << "Wste Thes Na Deis Ti Exeis Apothikefsei San Faghto Kai Na To Epeksergasteis?(Mh Agaphmeno)" << endl;
+                if (Pappiros_Aithiopias.empty()) // ELEGXW AN EINAI ADEIO TO MAP ARA THN PERIPTWSH POU DEN EXW APOTHIKEFSEI KATI KAI TON STELNW KSANA STO ARXIKO MENU
+                {
+                    cout << "Mpro Den Exeis Apothikefsei Kati" << endl;
+                    prod = welcome_epep(); // KSANASTELNW STO BITECHEK MENU TON XRHSTH
+                    welcome_epilogi = prod;
+                }
+                else // EINAI H PERIPTOSH POU TO MAP MOY EXEI TOULAXISTON ENA PROION APOTHIKEVMENO
+                {
+                    for (auto &it : Pappiros_Aithiopias)
+                    // PREPEI NA DIATREKSW TO MAP KAI NA TSEKARW AN YPARXEI ANTIKEIMENO(PRAKTIKA PROION POU EINAI APLA KATAXWRHMENO KAI OXI AGAPHMENO)
+                    {
+                        if (it.second.get_favourite1() == "O")
+                        {
+                            // VRHKA MH AGAPHMENO PROION KAI TOU DINW TIS YPOLEITOURGIES THS LEITOURGIAS 2
+                            ypoleitourgeia1 = print_epeksergasias_menu();
+                            if (ypoleitourgeia1 == "1")
+                            {
+                                // LHJH TOU EKASTOTE PROIONTOS
+                            }
+                        }
+                        else
+                        {
+                            // PREPEI KAPWS NA STELNW TON XRHSTH PALI STO MENU EPEKSERGASIAS
+                        }
+                    }
+                }
+            }
+            else if (ap2 == "2")
+            {
+                cout << "----------------------" << endl;
+                cout << "Wste Thes Na Deis Ti Exeis Apothikefsei San Faghto Kai Na To Epeksergasteis?(Agaphmeno)" << endl;
+            }
+            else
+            {
+                // KSANAPAW STO BITECHECK MENU GIA TUXON ALLH EPILOGH
+                prod = welcome_epep();
+                welcome_epilogi = prod;
+            }
         }
+        // KOMPLE TO 3
         else
         {
             cout << "Fevgw Apo To Programma Sir" << endl;
