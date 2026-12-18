@@ -144,7 +144,21 @@ public:
     // YPERFORTWSH TOU TELESTH <<
     friend ostream &operator<<(ostream &out, DILIS &divil)
     {
-        out << "To Onoma Tou Proiontos Einai : " << divil.get_name1() << " To Varos Tou Prointos Einai : " << divil.get_weight1() << " Kila " << " Oi Thermides Tou Prointos Einai : " << divil.get_calories1() << " Oi Proteines Tou Prointos Einai : " << divil.get_proteins1() << " O Kwdikos Tou Proiontos Einai : " << divil.get_id1() << " H Hmera Lhjhs Tou Prointos Einai : " << divil.get_day1() << " O Mhnas Lhjhs Tou Prointos Einai : " << divil.get_month1() << " To Etos Lhjhs Tou Prointos Einai : " << divil.get_year1() << " H Agaph Gia To Proin Einai:" << divil.favourite << endl;
+        out << "-------STOIXEIA--------" << endl;
+        out << "Onoma Proiontos  : " << divil.get_name1() << endl;
+        cout << "--------------------" << endl;
+        out << "Varos : " << divil.get_weight1() << " Kila" << endl;
+        cout << "--------------------" << endl;
+        out << "Thermides : " << divil.get_calories1() << endl;
+        cout << "--------------------" << endl;
+        out << "Proteines : " << divil.get_proteins1() << endl;
+        cout << "--------------------" << endl;
+        out << "Kwdikos Proiontos : " << divil.get_id1() << endl;
+        cout << "--------------------" << endl;
+        out << "Hmeromhnia Lhjhs : " << divil.get_day1() << "/" << divil.get_month1() << "/" << divil.get_year1() << endl;
+        cout << "--------------------" << endl;
+        out << "Favourite             : " << divil.favourite << endl;
+        cout << "--------------------" << endl;
         return out;
     }
 };
@@ -424,6 +438,7 @@ int main()
     int month, year, day;
     double Weight, Calories, Proteins;
     string ypoleitourgeia1;
+    string checkcode;
     welcome_epilogi = welcome_epep();
     do
     {
@@ -995,8 +1010,10 @@ int main()
                                         }
                                     }
                                 }
-                                prod2 = print_saved_menu();
-                                ap2 = prod2;
+                                else if (ypoleitourgeia1 == "2")
+                                {
+                                    cout << it.second << endl;
+                                }
                             }
                             else
                             {
@@ -1004,6 +1021,24 @@ int main()
                                 prod2 = print_saved_menu();
                                 ap2 = prod2;
                                 break;
+                            }
+                        }
+                        if (ypoleitourgeia1 == "3")
+                        {
+                            // EMFANIZEI SUGKEKRIMENO PROION
+                            cout << "----------------------" << endl;
+                            cout << "Dwse Ton Kwdiko Prointos Apo To Proion Pou Thes Na Emfaniseis" << endl;
+                            cout << "----------------------" << endl;
+                            getline(cin, checkcode);             // DINETAI O KWDIKOS
+                            for (auto &it : Pappiros_Aithiopias) // PAEI PSAXNEI MESA STO MAP AN TO KEY EINAI IDIO ME AFTO POU EDWSE O XRHSTHS
+                            {
+                                if (checkcode == it.first)
+                                {
+                                    cout << "----------------------" << endl;
+                                    cout << "Emfanise To Proion Me Ta Xarakthristika Tou" << endl;
+                                    cout << "----------------------" << endl;
+                                    cout << it.second << endl;
+                                }
                             }
                         }
                     }
