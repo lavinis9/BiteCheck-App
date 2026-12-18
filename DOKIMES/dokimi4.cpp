@@ -1032,13 +1032,14 @@ int main()
                             getline(cin, checkcode);             // DINETAI O KWDIKOS
                             for (auto &it : Pappiros_Aithiopias) // PAEI PSAXNEI MESA STO MAP AN TO KEY EINAI IDIO ME AFTO POU EDWSE O XRHSTHS
                             {
-                                if (checkcode == it.first)
+                                while (checkcode == it.first)
                                 {
                                     cout << "----------------------" << endl;
                                     cout << "Emfanise To Proion Me Ta Xarakthristika Tou" << endl;
                                     cout << "----------------------" << endl;
                                     cout << it.second << endl;
                                 }
+                                cout << "Mexri Stigmhs Den Vrethike Proion" << endl;
                             }
                         }
                     }
