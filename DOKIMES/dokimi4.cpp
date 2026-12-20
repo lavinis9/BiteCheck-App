@@ -157,7 +157,7 @@ public:
         cout << "--------------------" << endl;
         out << "Hmeromhnia Lhjhs : " << divil.get_day1() << "/" << divil.get_month1() << "/" << divil.get_year1() << endl;
         cout << "--------------------" << endl;
-        out << "Favourite             : " << divil.favourite << endl;
+        out << "Favourite : " << divil.favourite << endl;
         cout << "--------------------" << endl;
         return out;
     }
@@ -431,6 +431,7 @@ int main()
     GetLocalTime(&st);
     int diafora;
     int epomenos = st.wMonth + 1;
+    bool flag1;
     string d;
     string welcome_epilogi, Product_Name, monada_metrhshs_varous, Product_ID, ap_1, prod, favourite, prod2;
     vector<string> v1;                      // DHLWNW TO VECTOR GIA MONADIKOTHTA KWDIKOU
@@ -1032,14 +1033,54 @@ int main()
                             getline(cin, checkcode);             // DINETAI O KWDIKOS
                             for (auto &it : Pappiros_Aithiopias) // PAEI PSAXNEI MESA STO MAP AN TO KEY EINAI IDIO ME AFTO POU EDWSE O XRHSTHS
                             {
-                                while (checkcode == it.first)
+                                if (checkcode == it.first)
                                 {
-                                    cout << "----------------------" << endl;
-                                    cout << "Emfanise To Proion Me Ta Xarakthristika Tou" << endl;
-                                    cout << "----------------------" << endl;
+                                    flag1 = true;
+                                    cout << "To Proion Vrethike " << endl;
+                                    cout << "------------------" << endl;
                                     cout << it.second << endl;
+                                    cout << "------------------" << endl;
                                 }
-                                cout << "Mexri Stigmhs Den Vrethike Proion" << endl;
+                                else
+                                {
+                                    flag1 = false;
+                                }
+                            }
+                            if (flag1 == false)
+                            {
+                                cout << "Oupsi Me Sugxwreite!To Proion Me Ton Kwdiko Pou Kataxwrhses Den Vrethike Pote " << endl;
+                                cout << "------------------" << endl;
+                                cout << "Ara Den Mporw Na Emfanisw To Proion Pou Theleis" << endl;
+                            }
+                        }
+                        //
+                        //
+                        if (ypoleitourgeia1 == "4")
+                        {
+                            // DIAGRAFEI TO PROION POU THELEI O XRHSTHS
+                            cout << "----------------------" << endl;
+                            cout << "Dwse Ton Kwdiko Prointos Apo To Proion Pou Thes Na Diagrapseis" << endl;
+                            cout << "----------------------" << endl;
+                            getline(cin, checkcode);             // DINETAI O KWDIKOS
+                            for (auto &it : Pappiros_Aithiopias) // PAEI PSAXNEI MESA STO MAP AN TO KEY EINAI IDIO ME AFTO POU EDWSE O XRHSTHS
+                            {
+                                if (checkcode == it.first)
+                                {
+                                    flag1 = true;
+                                    cout << "To Proion Vrethike Kai To Diagrafw" << endl;
+                                    Pappiros_Aithiopias.erase(it.first);
+                                    cout << "-----------" << endl;
+                                }
+                                else
+                                {
+                                    flag1 = false;
+                                }
+                            }
+                            if (flag1 == false)
+                            {
+                                cout << "Oupsi Me Sugxwreite!To Proion Me Ton Kwdiko Pou Kataxwrhses Den Vrethike Pote " << endl;
+                                cout << "------------------" << endl;
+                                cout << "Ara Den Mporw Na Diagrapsw To Proion Pou Theleis" << endl;
                             }
                         }
                     }
