@@ -424,6 +424,27 @@ string welcome_epep()
 }
 //
 //
+string print_oficial_edit_menu()
+{
+    string editor;
+    cout << "----------------------" << endl;
+    cout << "Ti Thes Na Epeksergasteis Apo Ta Parakatw???" << endl;
+    cout << "--OFICIAL--EDIT-MENU" << endl;
+    cout << "1.EDIT VAROS" << endl;
+    cout << "2.EDIT THERMIDES" << endl;
+    cout << "3.EDIT PROTEINIES" << endl;
+    cout << "4.TIPOTA" << endl;
+    cout << "Dwse Eite 1 Eite 2 Eite 3" << endl;
+    getline(cin, editor);
+    while (editor != "1" && editor != "2" && editor != "3" && editor != "4")
+    {
+        cout << "Dwse Eite 1 Eite 2 Eite 3" << endl;
+        getline(cin, editor);
+    }
+    return editor;
+}
+//
+//
 int main()
 {
     // WINDOWS API
@@ -440,6 +461,10 @@ int main()
     double Weight, Calories, Proteins;
     string ypoleitourgeia1;
     string checkcode;
+    string editapa;
+    double newwheight;
+    double newcalories;
+    double newproteins;
     welcome_epilogi = welcome_epep();
     do
     {
@@ -1069,7 +1094,8 @@ int main()
                                     flag1 = true;
                                     cout << "To Proion Vrethike Kai To Diagrafw" << endl;
                                     Pappiros_Aithiopias.erase(it.first);
-                                    cout << "-----------" << endl;
+                                    ypoleitourgeia1 = print_epeksergasias_menu();
+                                    break;
                                 }
                                 else
                                 {
@@ -1082,6 +1108,97 @@ int main()
                                 cout << "------------------" << endl;
                                 cout << "Ara Den Mporw Na Diagrapsw To Proion Pou Theleis" << endl;
                             }
+                        }
+                        if (ypoleitourgeia1 == "5")
+                        {
+                            cout << "----------------------" << endl;
+                            cout << "Dwse Ton Kwdiko Prointos Apo To Proion Pou Thes Na Peirakseis" << endl;
+                            cout << "----------------------" << endl;
+                            getline(cin, checkcode);
+                            for (auto &it : Pappiros_Aithiopias) // PAEI PSAXNEI MESA STO MAP AN TO KEY EINAI IDIO ME AFTO POU EDWSE O XRHSTHS
+                            {
+                                if (checkcode == it.first)
+                                {
+                                    flag1 = true;
+                                    cout << "To Proion Vrethike Kai Se Rwtaw" << endl;
+                                    editapa = print_oficial_edit_menu();
+                                    if (editapa == "1")
+                                    {
+                                        cout << "Dwse Neo Varos" << endl;
+                                        cin >> newwheight;
+
+                                        it.second = DILIS(
+                                            it.second.get_favourite1(),
+                                            it.second.get_name1(),
+                                            it.second.get_id1(),
+                                            newwheight,
+                                            it.second.get_calories1(),
+                                            it.second.get_proteins1(),
+                                            it.second.get_day1(),
+                                            it.second.get_month1(),
+                                            it.second.get_year1());
+                                    }
+                                    else if (editapa == "2")
+                                    {
+                                        cout << "Dwse Nees Thermides" << endl;
+                                        cin >> newcalories;
+
+                                        it.second = DILIS(
+                                            it.second.get_favourite1(),
+                                            it.second.get_name1(),
+                                            it.second.get_id1(),
+                                            it.second.get_weight1(),
+                                            newcalories,
+                                            it.second.get_proteins1(),
+                                            it.second.get_day1(),
+                                            it.second.get_month1(),
+                                            it.second.get_year1());
+                                    }
+                                    else if (editapa == "3")
+                                    {
+                                        cout << "Dwse Nees Proteines" << endl;
+                                        cin >> newproteins;
+
+                                        it.second = DILIS(
+                                            it.second.get_favourite1(),
+                                            it.second.get_name1(),
+                                            it.second.get_id1(),
+                                            it.second.get_weight1(),
+                                            it.second.get_calories1(),
+                                            newproteins,
+                                            it.second.get_day1(),
+                                            it.second.get_month1(),
+                                            it.second.get_year1());
+                                    }
+                                    else
+                                    {
+                                        ypoleitourgeia1 = print_epeksergasias_menu();
+                                        break;
+                                    }
+                                    ypoleitourgeia1 = print_epeksergasias_menu();
+                                    break;
+                                }
+                                else
+                                {
+                                    flag1 = false;
+                                }
+                            }
+                            if (flag1 == false)
+                            {
+                                cout << "Oupsi Me Sugxwreite!To Proion Me Ton Kwdiko Pou Kataxwrhses Den Vrethike Pote " << endl;
+                                cout << "------------------" << endl;
+                                cout << "Ara Den Mporw Na Diagrapsw To Proion Pou Theleis" << endl;
+                            }
+                        }
+                        //
+                        //
+                        //
+                        //
+                        if (ypoleitourgeia1 == "6")
+                        {
+                            prod = welcome_epep(); // KSANASTELNW STO BITECHEK MENU TON XRHSTH
+                            welcome_epilogi = prod;
+                            break;
                         }
                     }
                 }
