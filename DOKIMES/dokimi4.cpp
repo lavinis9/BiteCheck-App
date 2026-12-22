@@ -782,11 +782,13 @@ int main()
                     else // EINAI H PERIPTOSH POU TO MAP MOY EXEI TOULAXISTON ENA PROION APOTHIKEVMENO
                     {
                         ypoleitourgeia1 = print_epeksergasias_menu();
+                        bool vrethike_mh_agaphmeno = false;
                         for (auto &it : Pappiros_Aithiopias)
                         // PREPEI NA DIATREKSW TO MAP KAI NA TSEKARW AN YPARXEI ANTIKEIMENO(PRAKTIKA PROION POU EINAI APLA KATAXWRHMENO KAI OXI AGAPHMENO)
                         {
                             if (it.second.get_favourite1() == "O")
                             {
+                                vrethike_mh_agaphmeno = true;
                                 // VRHKA MH AGAPHMENO PROION KAI TOU DINW TIS YPOLEITOURGIES THS LEITOURGIAS 2
                                 if (ypoleitourgeia1 == "1")
                                 {
@@ -1041,13 +1043,12 @@ int main()
                                     cout << it.second << endl;
                                 }
                             }
-                            else
-                            {
-                                cout << "Afou Den Einai Agaphmeno Proion Gia Esena Prepei Na Pathseis 2 Sto Saved-Menu" << endl;
-                                prod2 = print_saved_menu();
-                                ap2 = prod2;
-                                break;
-                            }
+                        }
+                        if (!vrethike_mh_agaphmeno)
+                        {
+                            cout << "Afou Den Einai Agaphmeno Proion Gia Esena Prepei Na Pathseis 2 Sto Saved-Menu" << endl;
+                            prod2 = print_saved_menu();
+                            ap2 = prod2;
                         }
                         if (ypoleitourgeia1 == "3")
                         {
@@ -1210,7 +1211,436 @@ int main()
                 {
                     cout << "----------------------" << endl;
                     cout << "Wste Thes Na Deis Ti Exeis Apothikefsei San Faghto Kai Na To Epeksergasteis?(Agaphmeno)" << endl;
-                    break; // TO AFHNW LIGO PROSWRINA
+                    if (Pappiros_Aithiopias.empty()) // ELEGXW AN EINAI ADEIO TO MAP ARA THN PERIPTWSH POU DEN EXW APOTHIKEFSEI KATI KAI TON STELNW KSANA STO ARXIKO MENU
+                    {
+                        cout << "Mpro Den Exeis Apothikefsei Kati" << endl;
+                        prod = welcome_epep(); // KSANASTELNW STO BITECHEK MENU TON XRHSTH
+                        welcome_epilogi = prod;
+                        break;
+                    }
+                    else // EINAI H PERIPTOSH POU TO MAP MOY EXEI TOULAXISTON ENA PROION APOTHIKEVMENO
+                    {
+                        ypoleitourgeia1 = print_epeksergasias_menu();
+                        bool vrethike_agaphmeno = false;
+                        for (auto &it : Pappiros_Aithiopias)
+                        // PREPEI NA DIATREKSW TO MAP KAI NA TSEKARW AN YPARXEI ANTIKEIMENO(PRAKTIKA PROION POU EINAI APLA KATAXWRHMENO KAI OXI AGAPHMENO)
+                        {
+                            if (it.second.get_favourite1() == "N")
+                            {
+                                vrethike_agaphmeno = true;
+                                // VRHKA MH AGAPHMENO PROION KAI TOU DINW TIS YPOLEITOURGIES THS LEITOURGIAS 2
+                                if (ypoleitourgeia1 == "1")
+                                {
+                                    if (it.second.get_year1() != 2028 && it.second.get_year1() != 2032 && it.second.get_year1() != 2036) // PREPEI NA TO TSEKARW META
+                                    {
+                                        if (st.wYear == it.second.get_year1())
+                                        {
+                                            diafora = it.second.get_day1() - st.wDay;
+                                            if (st.wMonth == it.second.get_month1())
+                                            {
+                                                if (diafora == 2)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (diafora > 2)
+                                                {
+                                                    cout << "Ayto To Proion Einai Komple Exeis Xrono Akomh Na To Katanwlwseis " << endl;
+                                                }
+                                                else
+                                                {
+                                                    // Praktika Lew Ston Xrhsth Oti Exei Lhksei To Proion
+                                                    cout << "Lhgei" << endl;
+                                                }
+                                            }
+                                            else if ((st.wMonth == 1 || st.wMonth == 3 || st.wMonth == 5 || st.wMonth == 7 || st.wMonth == 8 || st.wMonth == 10) && it.second.get_month1() == epomenos)
+                                            {
+                                                cout << "Anaferomai Stous Mhnes Me 31 Meres " << endl;
+                                                if (st.wDay == 30 && it.second.get_day1() == 1)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (st.wDay == 31 && it.second.get_day1() == 1)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (st.wDay == 31 && it.second.get_day1() == 2)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else
+                                                {
+                                                    cout << "Eisai Kala Broski" << endl;
+                                                }
+                                            }
+                                            else if ((st.wMonth == 4 || st.wMonth == 6 || st.wMonth == 9 || st.wMonth == 11) && it.second.get_month1() == epomenos)
+                                            {
+                                                cout << "Anaferomai Stous Mhnes Me 30 Meres " << endl;
+                                                if (st.wDay == 29 && it.second.get_day1() == 1)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (st.wDay == 30 && it.second.get_day1() == 1)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (st.wDay == 30 && it.second.get_day1() == 2)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else
+                                                {
+                                                    cout << "Eisai Kala Brrrr" << endl;
+                                                }
+                                            }
+                                            else if ((st.wMonth == 2) && it.second.get_month1() == epomenos)
+                                            {
+                                                // ARA TO ETOS DEN EINAI DISEKTO
+                                                if (st.wDay == 27 && it.second.get_day1() == 1)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (st.wDay == 28 && it.second.get_day1() == 1)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (st.wDay == 28 && it.second.get_day1() == 2)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else
+                                                {
+                                                    cout << "Eisai Kala Loski" << endl;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                cout << "Den Eisai Kample Mprokoloko" << endl;
+                                            }
+                                        }
+                                        else if (st.wYear > it.second.get_year1())
+                                        {
+                                            cout << "Mpro Exei Lhksei" << endl;
+                                        }
+                                        else if (it.second.get_year1() == st.wYear + 1)
+                                        {
+                                            if ((st.wMonth == 12) && it.second.get_month1() == 1)
+                                            {
+                                                if (st.wDay == 30 && it.second.get_day1() == 1)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (st.wDay == 31 && it.second.get_day1() == 1)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (st.wDay == 31 && it.second.get_day1() == 2)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else
+                                                {
+                                                    cout << "Eisai Kala Loco" << endl;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                cout << "Eisai Kala" << endl;
+                                            }
+                                        }
+                                        else if (it.second.get_year1() > st.wYear + 1)
+                                        {
+                                            cout << "Mplant Eisai Polu Komple" << endl;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        cout << "Den Exei Erthei Akomh To Etos Lhjhs Tou Proiontos Eisai Kala Alani" << endl;
+                                        if (st.wYear == it.second.get_year1())
+                                        {
+                                            diafora = it.second.get_day1() - st.wDay;
+                                            if (st.wMonth == it.second.get_month1())
+                                            {
+                                                if (diafora == 2)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (diafora > 2)
+                                                {
+                                                    cout << "Ayto To Proion Einai Komple Exeis Xrono Akomh Na To Katanwlwseis " << endl;
+                                                }
+                                                else
+                                                {
+                                                    // Praktika Lew Ston Xrhsth Oti Exei Lhksei To Proion
+                                                    cout << "Exei Lhksei" << endl;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                if ((st.wMonth == 1 || st.wMonth == 3 || st.wMonth == 5 || st.wMonth == 7 || st.wMonth == 8 || st.wMonth == 10) && it.second.get_month1() == epomenos)
+                                                {
+                                                    cout << "Anaferomai Stous Mhnes Me 31 Meres " << endl;
+                                                    if (st.wDay == 30 && it.second.get_day1() == 1)
+                                                    {
+                                                        cout << "Mpratani Mou Lhgei" << endl;
+                                                    }
+                                                    else if (st.wDay == 31 && it.second.get_day1() == 1)
+                                                    {
+                                                        cout << "Mpratani Mou Lhgei" << endl;
+                                                    }
+                                                    else if (st.wDay == 31 && it.second.get_day1() == 2)
+                                                    {
+                                                        cout << "Mpratani Mou Lhgei" << endl;
+                                                    }
+                                                    else
+                                                    {
+                                                        cout << "Eisai Kala" << endl;
+                                                    }
+                                                }
+                                                else if ((st.wMonth == 4 || st.wMonth == 6 || st.wMonth == 9 || st.wMonth == 11) && it.second.get_month1() == epomenos)
+                                                {
+                                                    cout << "Anaferomai Stous Mhnes Me 30 Meres " << endl;
+                                                    if (st.wDay == 29 && it.second.get_day1() == 1)
+                                                    {
+                                                        cout << "Mpratani Mou Lhgei" << endl;
+                                                    }
+                                                    else if (st.wDay == 30 && it.second.get_day1() == 1)
+                                                    {
+                                                        cout << "Mpratani Mou Lhgei" << endl;
+                                                    }
+                                                    else if (st.wDay == 30 && it.second.get_day1() == 2)
+                                                    {
+                                                        cout << "Mpratani Mou Lhgei" << endl;
+                                                    }
+                                                    else
+                                                    {
+                                                        cout << "Eisai Kala" << endl;
+                                                    }
+                                                }
+                                                else if ((st.wMonth == 2) && it.second.get_month1() == epomenos)
+                                                {
+                                                    if (st.wDay == 28 && it.second.get_day1() == 1)
+                                                    {
+                                                        cout << "Mpratani Mou Lhgei" << endl;
+                                                    }
+                                                    else if (st.wDay == 29 && it.second.get_day1() == 1)
+                                                    {
+                                                        cout << "Mpratani Mou Lhgei" << endl;
+                                                    }
+                                                    else if (st.wDay == 29 && it.second.get_day1() == 2)
+                                                    {
+                                                        cout << "Mpratani Mou Lhgei" << endl;
+                                                    }
+                                                    else
+                                                    {
+                                                        cout << "Eisai Kala" << endl;
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    cout << "Eisai Kample Mprokoloko" << endl;
+                                                }
+                                            }
+                                        }
+                                        else if (st.wYear > it.second.get_year1())
+                                        {
+                                            cout << "Mpro Exei Lhksei" << endl;
+                                        }
+                                        else if (it.second.get_year1() == st.wYear + 1)
+                                        {
+                                            if ((st.wMonth == 12) && it.second.get_month1() == 1)
+                                            {
+                                                if (st.wDay == 30 && it.second.get_day1() == 1)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (st.wDay == 31 && it.second.get_day1() == 1)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else if (st.wDay == 31 && it.second.get_day1() == 2)
+                                                {
+                                                    cout << "Mpratani Mou Lhgei" << endl;
+                                                }
+                                                else
+                                                {
+                                                    cout << "Eisai Kala Loco" << endl;
+                                                }
+                                            }
+                                            else
+                                            {
+                                                cout << "Eisai Kala" << endl;
+                                            }
+                                        }
+                                        else if (it.second.get_year1() > st.wYear + 1)
+                                        {
+                                            cout << "Mplant Eisai Polu Komple" << endl;
+                                        }
+                                    }
+                                }
+                                else if (ypoleitourgeia1 == "2")
+                                {
+                                    cout << it.second << endl;
+                                }
+                            }
+                        }
+                        if (!vrethike_agaphmeno)
+                        {
+                            cout << "Afou Den Einai Agaphmeno Proion Gia Esena Prepei Na Pathseis 1 Sto Saved-Menu" << endl;
+                            prod2 = print_saved_menu();
+                            ap2 = prod2;
+                        }
+                        if (ypoleitourgeia1 == "3")
+                        {
+                            // EMFANIZEI SUGKEKRIMENO PROION
+                            cout << "----------------------" << endl;
+                            cout << "Dwse Ton Kwdiko Prointos Apo To Proion Pou Thes Na Emfaniseis" << endl;
+                            cout << "----------------------" << endl;
+                            getline(cin, checkcode);             // DINETAI O KWDIKOS
+                            for (auto &it : Pappiros_Aithiopias) // PAEI PSAXNEI MESA STO MAP AN TO KEY EINAI IDIO ME AFTO POU EDWSE O XRHSTHS
+                            {
+                                if (checkcode == it.first)
+                                {
+                                    flag1 = true;
+                                    cout << "To Proion Vrethike " << endl;
+                                    cout << "------------------" << endl;
+                                    cout << it.second << endl;
+                                    cout << "------------------" << endl;
+                                }
+                                else
+                                {
+                                    flag1 = false;
+                                }
+                            }
+                            if (flag1 == false)
+                            {
+                                cout << "Oupsi Me Sugxwreite!To Proion Me Ton Kwdiko Pou Kataxwrhses Den Vrethike Pote " << endl;
+                                cout << "------------------" << endl;
+                                cout << "Ara Den Mporw Na Emfanisw To Proion Pou Theleis" << endl;
+                            }
+                        }
+                        //
+                        //
+                        if (ypoleitourgeia1 == "4")
+                        {
+                            // DIAGRAFEI TO PROION POU THELEI O XRHSTHS
+                            cout << "----------------------" << endl;
+                            cout << "Dwse Ton Kwdiko Prointos Apo To Proion Pou Thes Na Diagrapseis" << endl;
+                            cout << "----------------------" << endl;
+                            getline(cin, checkcode);             // DINETAI O KWDIKOS
+                            for (auto &it : Pappiros_Aithiopias) // PAEI PSAXNEI MESA STO MAP AN TO KEY EINAI IDIO ME AFTO POU EDWSE O XRHSTHS
+                            {
+                                if (checkcode == it.first)
+                                {
+                                    flag1 = true;
+                                    cout << "To Proion Vrethike Kai To Diagrafw" << endl;
+                                    Pappiros_Aithiopias.erase(it.first);
+                                    ypoleitourgeia1 = print_epeksergasias_menu();
+                                    break;
+                                }
+                                else
+                                {
+                                    flag1 = false;
+                                }
+                            }
+                            if (flag1 == false)
+                            {
+                                cout << "Oupsi Me Sugxwreite!To Proion Me Ton Kwdiko Pou Kataxwrhses Den Vrethike Pote " << endl;
+                                cout << "------------------" << endl;
+                                cout << "Ara Den Mporw Na Diagrapsw To Proion Pou Theleis" << endl;
+                            }
+                        }
+                        if (ypoleitourgeia1 == "5")
+                        {
+                            cout << "----------------------" << endl;
+                            cout << "Dwse Ton Kwdiko Prointos Apo To Proion Pou Thes Na Peirakseis" << endl;
+                            cout << "----------------------" << endl;
+                            getline(cin, checkcode);
+                            for (auto &it : Pappiros_Aithiopias) // PAEI PSAXNEI MESA STO MAP AN TO KEY EINAI IDIO ME AFTO POU EDWSE O XRHSTHS
+                            {
+                                if (checkcode == it.first)
+                                {
+                                    flag1 = true;
+                                    cout << "To Proion Vrethike Kai Se Rwtaw" << endl;
+                                    editapa = print_oficial_edit_menu();
+                                    if (editapa == "1")
+                                    {
+                                        cout << "Dwse Neo Varos" << endl;
+                                        cin >> newwheight;
+
+                                        it.second = DILIS(
+                                            it.second.get_favourite1(),
+                                            it.second.get_name1(),
+                                            it.second.get_id1(),
+                                            newwheight,
+                                            it.second.get_calories1(),
+                                            it.second.get_proteins1(),
+                                            it.second.get_day1(),
+                                            it.second.get_month1(),
+                                            it.second.get_year1());
+                                    }
+                                    else if (editapa == "2")
+                                    {
+                                        cout << "Dwse Nees Thermides" << endl;
+                                        cin >> newcalories;
+
+                                        it.second = DILIS(
+                                            it.second.get_favourite1(),
+                                            it.second.get_name1(),
+                                            it.second.get_id1(),
+                                            it.second.get_weight1(),
+                                            newcalories,
+                                            it.second.get_proteins1(),
+                                            it.second.get_day1(),
+                                            it.second.get_month1(),
+                                            it.second.get_year1());
+                                    }
+                                    else if (editapa == "3")
+                                    {
+                                        cout << "Dwse Nees Proteines" << endl;
+                                        cin >> newproteins;
+
+                                        it.second = DILIS(
+                                            it.second.get_favourite1(),
+                                            it.second.get_name1(),
+                                            it.second.get_id1(),
+                                            it.second.get_weight1(),
+                                            it.second.get_calories1(),
+                                            newproteins,
+                                            it.second.get_day1(),
+                                            it.second.get_month1(),
+                                            it.second.get_year1());
+                                    }
+                                    else
+                                    {
+                                        ypoleitourgeia1 = print_epeksergasias_menu();
+                                        break;
+                                    }
+                                    ypoleitourgeia1 = print_epeksergasias_menu();
+                                    break;
+                                }
+                                else
+                                {
+                                    flag1 = false;
+                                }
+                            }
+                            if (flag1 == false)
+                            {
+                                cout << "Oupsi Me Sugxwreite!To Proion Me Ton Kwdiko Pou Kataxwrhses Den Vrethike Pote " << endl;
+                                cout << "------------------" << endl;
+                                cout << "Ara Den Mporw Na Diagrapsw To Proion Pou Theleis" << endl;
+                            }
+                        }
+                        //
+                        //
+                        //
+                        //
+                        if (ypoleitourgeia1 == "6")
+                        {
+                            prod = welcome_epep(); // KSANASTELNW STO BITECHEK MENU TON XRHSTH
+                            welcome_epilogi = prod;
+                            break;
+                        }
+                    }
                 }
                 else
                 {
