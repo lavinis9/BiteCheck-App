@@ -21,7 +21,7 @@
 </ul>
 <hr>
 <ul>
-  <h4>ΓΙΑ ΤΑ UML:</h4>
+  <h4>ΓΙΑ ΤΑ UML :</h4>
   <li><a href="https://www.umletino.com/">UML DESIGNING APP</a></li>
 </ul>
 <hr>
