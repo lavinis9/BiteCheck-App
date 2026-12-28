@@ -20,11 +20,7 @@
   <li><a href="https://www.studyplan.dev/cmake/organizing-a-cpp-project"> STUDY PLAN DEV</a></li>
 </ul>
 <hr>
-<ul>
-  <h4>ΓΙΑ ΤΑ UML </h4>
-  <li><a href="https://www.umletino.com/">UML DESIGNING APP</a></li>
-</ul>
-<hr>
+
 <ol>
   <h4>Οδηγίες Εγκατάστασης & Εκτέλεσης (Windows)</h4>
   <li>Προαπαιτούμενα:</li>
