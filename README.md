@@ -13,7 +13,7 @@
 <li>ΤΑΞΙΝΟΜΗΜΕΝΗ ΛΙΣΤΑ ΑΓΑΠΗΜΕΝΩΝ ΠΡΟΙΝΤΩΝ ΣΕ ΑΥΞΟΥΣΑ ΣΕΙΡΑ ΣΕ ΣΧΕΣΗ ΜΕ ΤΟ ΒΑΡΟΣ ΤΩΝ ΠΡΟΙΝΤΩΝ</li>
 </ul>
 <ul>
-  <h4>ΠΗΓΕΣ ΠΟΥ ΜΕ ΒΟΗΘΗΣΑΝ:</h4>
+  <h4>ΠΗΓΕΣ ΠΟΥ ΜΕ ΒΟΗΘΗΣΑΝ</h4>
   
   <li><a href="https://cplusplus.com/reference/">CPP REF</a></li>
   <li><a href="https://learnxinyminutes.com/c++/">LEARN C++ IN Y MINUTES</a></li>
@@ -21,7 +21,7 @@
 </ul>
 <hr>
 <ul>
-  <h4>ΓΙΑ ΤΑ UML :</h4>
+  <h4>ΓΙΑ ΤΑ UML </h4>
   <li><a href="https://www.umletino.com/">UML DESIGNING APP</a></li>
 </ul>
 <hr>
