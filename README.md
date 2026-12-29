@@ -35,9 +35,9 @@
         <p>Από Terminal (CMD / PowerShell / VS Code Terminal)
           Βεβαιωθείτε ότι βρίσκεστε μέσα στον κεντρικό φάκελο `BITECHECK-APP`.
           Εκτελέστε την παρακάτω εντολή μεταγλώττισης για να συνδεθούν όλα τα `.cpp` και `.h` αρχεία:
-  g++ -Iinclude src/main_app.cpp src/APP.cpp src/DILIS.cpp src/KLYRON.cpp src/sunarthseis.cpp -o app.exe
+<big>g++ -Iinclude src/main_app.cpp src/APP.cpp src/DILIS.cpp src/sunarthseis.cpp -o bitecheck.exe</big>
   Εκκινήστε την εφαρμογή:
-   .\app.exe
+ <big>.\bitecheck.exe</big>
   </p>
 </ol>
 <p>ΣΥΝΕΧΙΖΩ ΑΥΡΙΟ ΤΟ README...</p
