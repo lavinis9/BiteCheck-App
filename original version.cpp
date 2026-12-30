@@ -1,3 +1,11 @@
+#include <iostream>
+#include <string>
+#include <limits>
+#include <vector>
+#include <windows.h>
+#include <iomanip>
+#include <algorithm>
+#include <list>
 
 
 using namespace std;
